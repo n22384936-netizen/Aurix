@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="AURIX — Your Intelligence. Your Command.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>AURIX</title>
+<style>
+:root{color-scheme:dark;--bg:#070b14;--panel:#101a2b;--line:#243650;--blue:#4ab8ff;--violet:#9474ff;--muted:#9aabc2;--good:#5fe0b0;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#14294a 0,#080d19 48%,#050811 100%);color:#f3f7ff;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:850;letter-spacing:4px}.tag{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:3px}.pill{border:1px solid #275c69;color:var(--good);padding:7px 10px;border-radius:30px;font-size:11px}
+.core{margin:25px auto 18px;width:156px;height:156px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#183b66 0,#10203b 48%,#0b1425 70%);border:1px solid #397eb7;box-shadow:0 0 35px #277fc455,inset 0 0 30px #477ec544}
+.orb{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4edff,#55baff 28%,#4654c9 62%,#171b49 100%);box-shadow:0 0 35px #4ab8ff99;display:grid;place-items:center;color:#061326;font-size:30px;font-weight:900}
+.center{text-align:center}.sub{color:var(--muted);font-size:13px}.card{background:linear-gradient(145deg,#111d30ee,#0b1322ee);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 10px 30px #0003}
+h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.status{font-size:12px;color:var(--good)}
+textarea,input{width:100%;background:#080f1d;border:1px solid #2a3d59;color:white;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:82px;resize:vertical}
+button{border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(100deg,#278ed6,#6556dc);color:white;font-weight:700;font-size:14px;cursor:pointer}
+button.secondary{background:#17263c;border:1px solid #304764}button.danger{background:#6d1e32;border:1px solid #a63b54}button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+.notice{font-size:12px;line-height:1.5;color:#c1cee0;background:#111f33;border:1px solid #29415f;padding:11px;border-radius:12px}
+.item{padding:11px 0;border-top:1px solid #203149}.item:first-child{border-top:0}.small{font-size:12px;color:var(--muted)}.badge{font-size:11px;border-radius:20px;padding:5px 8px;background:#1c2b40;color:#b9d5f4}.pending{color:#ffd17b}.approved{color:var(--good)}.stopped{color:#ff9aaa}
+footer{text-align:center;color:#71829b;font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><div class="brand">AURIX</div><div class="tag">YOUR INTELLIGENCE. YOUR COMMAND.</div></div><div class="pill" id="modePill">● PERMISSION MODE</div></div>
+  <div class="core"><div class="orb">A</div></div>
+  <div class="center"><div style="font-size:19px;font-weight:750">Your personal command centre</div><div class="sub" id="stateText">Standing by. Nothing runs without your approval.</div></div>
+
+  <section class="card">
+    <div class="row"><h2>Command AURIX</h2><span class="badge">Text command</span></div>
+    <textarea id="command" placeholder="Example: Prepare an Instagram post for my business..."></textarea>
+    <div class="actions"><button id="requestBtn">Request action approval</button><button class="secondary" id="clearBtn">Clear</button></div>
+    <p class="small">This starter creates an approval request only. It does not access your accounts or execute commands.</p>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Approval centre</h2><span class="badge" id="pendingCount">0 pending</span></div>
+    <div id="requests"><div class="small">No requests yet.</div></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Master safety control</h2><span class="status" id="safetyStatus">ACTIVE</span></div>
+    <div class="notice">AURIX must ask before every action. Approval applies only to the specific request shown. No blanket permissions are granted.</div>
+    <div class="actions"><button class="danger" id="stopBtn">EMERGENCY STOP</button><button class="secondary" id="resumeBtn">Resume requests</button></div>
+    <div class="small" style="margin-top:9px">Emergency stop blocks new approvals in this prototype. It does not revoke permissions in other apps because no accounts are connected.</div>
+  </section>
+
+  <section class="card">
+    <div class="row"><h2>Activity history</h2><button class="secondary" id="clearLogBtn" style="padding:7px 10px;font-size:11px">Clear history</button></div>
+    <div id="logs"><div class="small">No activity recorded.</div></div>
+  </section>
+  <footer>AURIX mobile starter • Local demo • Account connections are not configured</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let requests=JSON.parse(localStorage.getItem('aurix_requests')||'[]');
+let logs=JSON.parse(localStorage.getItem('aurix_logs')||'[]');
+let stopped=localStorage.getItem('aurix_stopped')==='true';
+function save(){localStorage.setItem('aurix_requests',JSON.stringify(requests));localStorage.setItem('aurix_logs',JSON.stringify(logs));localStorage.setItem('aurix_stopped',String(stopped));}
+function log(msg){logs.unshift({msg,time:new Date().toLocaleString()});logs=logs.slice(0,30);save();render();}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+ $('stateText').textContent=stopped?'Emergency stop is active. Requests are blocked.':'Standing by. Nothing runs without your approval.';
+ $('safetyStatus').textContent=stopped?'STOPPED':'ACTIVE';$('safetyStatus').className=stopped?'stopped':'status';
+ $('modePill').textContent=stopped?'■ STOPPED':'● PERMISSION MODE';
+ $('requestBtn').disabled=stopped;
+ const pending=requests.filter(x=>x.status==='Pending');$('pendingCount').textContent=pending.length+' pending';
+ $('requests').innerHTML=requests.length?requests.map(x=>`<div class="item"><div>${esc(x.text)}</div><div class="row" style="margin-top:8px"><span class="badge ${x.status==='Pending'?'pending':x.status==='Approved'?'approved':''}">${x.status}</span><span class="small">${x.time}</span></div>${x.status==='Pending'?`<div class="actions"><button data-approve="${x.id}">Approve this request</button><button class="secondary" data-deny="${x.id}">Deny</button></div>`:''}</div>`).join(''):'<div class="small">No requests yet.</div>';
+ $('logs').innerHTML=logs.length?logs.map(x=>`<div class="item"><div>${esc(x.msg)}</div><div class="small">${x.time}</div></div>`).join(''):'<div class="small">No activity recorded.</div>';
+ document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{let x=requests.find(r=>r.id===b.dataset.approve);if(x&&x.status==='Pending'&&!stopped){x.status='Approved (demo only)';log('Approved request (not executed): '+x.text);}}); 
+ document.querySelectorAll('[data-deny]').forEach(b=>b.onclick=()=>{let x=requests.find(r=>r.id===b.dataset.deny);if(x&&x.status==='Pending'){x.status='Denied';log('Denied request: '+x.text);}});
+}
+$('requestBtn').onclick=()=>{let t=$('command').value.trim();if(!t||stopped)return;requests.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),text:t,status:'Pending',time:new Date().toLocaleString()});$('command').value='';log('Approval requested: '+t);};
+$('clearBtn').onclick=()=>$('command').value='';
+$('stopBtn').onclick=()=>{stopped=true;log('Emergency stop activated.');};
+$('resumeBtn').onclick=()=>{stopped=false;log('Request mode resumed. No account permissions were changed.');};
+$('clearLogBtn').onclick=()=>{logs=[];save();render();};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
