@@ -1,25 +1,36 @@
-# AURIX Mobile Starter
+# AURIX Ultimate Starter
 
-A mobile-first, installable web-app prototype for AURIX.
+A mobile-first PWA starter for the AURIX personal command-centre project.
 
-## What works in this starter
-- Futuristic mobile command-centre interface
-- Local approval request queue
-- Approve/deny controls for individual requests
-- Emergency stop for new requests
-- Local activity history
-- PWA manifest and offline app-shell cache
+## Included
+- Dashboard with Security Vault, Intelligence, Projects and Connections areas
+- Local request queue, project notes and research-note storage
+- Local emergency-stop demo control
+- Responsive mobile layout and installable PWA manifest
+- Basic offline app-shell cache
+- Cloudflare Worker backend scaffold and SQL schema
 
-## Important limitations
-This is a UI prototype, not a connected autonomous AI. Approving a request records approval only; it does not execute the requested task. It does not connect to Instagram, WhatsApp, Gmail, files, or device controls. No account credentials are collected.
+## Critical security limitations
+This repository is a **front-end prototype**, not a secure production agent. The Vault screen is an explanatory UI only. It does not authenticate a user, protect a PIN, enforce authorization on a server, connect external accounts, or execute approved actions. Browser localStorage is not a secure vault. Do not enter real passwords, PINs, API keys, recovery codes, private messages or account tokens.
 
-## Install on Android
-For the install prompt to work, host this folder on an HTTPS static host (for example, a GitHub Pages site you control), open the HTTPS address in Chrome on Android, then use Chrome menu > Install app or Add to Home screen.
+Because GitHub Pages is public static hosting, never put secrets or private data in this repository. A production system needs a private backend, server-side identity and authorization, encrypted secret storage, per-action approvals, audit logs, rate limits, revocation and security testing.
 
-Opening `index.html` directly from a file manager may show the interface, but PWA installation/offline service-worker features require HTTPS or localhost.
+## Deploy on GitHub Pages using a phone
+1. Extract this ZIP on your phone.
+2. Open your repository on GitHub.
+3. Upload the **contents** of `AURIX_ULTIMATE` to the repository root. Keep the `icons` folder and `backend`, `migrations`, and `docs` folders.
+4. Commit the files.
+5. In repository Settings → Pages, choose **Deploy from a branch**, branch `main`, folder `/(root)`, then Save.
+6. Wait for deployment, then open `https://YOUR-USERNAME.github.io/Aurix/` in Chrome.
+7. Chrome menu → Install app / Add to Home screen, if offered.
 
-## Turn it into an APK
-This project can be packaged with a trusted PWA-to-Android packaging workflow such as PWABuilder after it is hosted on HTTPS. Review all requested Android permissions; do not grant accessibility or device-admin permissions unless a specific feature truly needs them.
+## Backend scaffold
+See `backend/cloudflare/` and `migrations/`. The Worker intentionally has no account-control endpoints. It returns safe placeholder responses until authentication, database binding, authorization policies and provider integrations are implemented and reviewed.
 
-## Security design
-The prototype uses browser localStorage for demo requests and logs. Do not store passwords, API keys, or private account tokens in it. A production version should use encrypted credential storage, official OAuth integrations, per-action approvals, audit logs, and a server-side kill switch.
+## Known boundaries
+- No live AI model is connected.
+- No Google, social-media, email or messaging accounts are connected.
+- No automatic reminders/notifications are scheduled.
+- No unrestricted Android/computer control is provided.
+- The local request queue is a demo log, not an execution engine.
+- A web app cannot guarantee error-free operation on every device/browser. Test after deployment.

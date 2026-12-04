@@ -1,85 +1,41 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d19">
-<meta name="description" content="AURIX — Your Intelligence. Your Command.">
-<link rel="manifest" href="manifest.webmanifest">
-<title>AURIX</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b16"><meta name="description" content="AURIX personal AI command centre"><title>AURIX — Your Intelligence. Your Command.</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/aurix-192.png"><link rel="apple-touch-icon" href="icons/aurix-192.png">
 <style>
-:root{color-scheme:dark;--bg:#070b14;--panel:#101a2b;--line:#243650;--blue:#4ab8ff;--violet:#9474ff;--muted:#9aabc2;--good:#5fe0b0;--red:#ff647c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#14294a 0,#080d19 48%,#050811 100%);color:#f3f7ff;font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-main{max-width:720px;margin:auto;padding:22px 16px 40px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:23px;font-weight:850;letter-spacing:4px}.tag{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:3px}.pill{border:1px solid #275c69;color:var(--good);padding:7px 10px;border-radius:30px;font-size:11px}
-.core{margin:25px auto 18px;width:156px;height:156px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#183b66 0,#10203b 48%,#0b1425 70%);border:1px solid #397eb7;box-shadow:0 0 35px #277fc455,inset 0 0 30px #477ec544}
-.orb{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4edff,#55baff 28%,#4654c9 62%,#171b49 100%);box-shadow:0 0 35px #4ab8ff99;display:grid;place-items:center;color:#061326;font-size:30px;font-weight:900}
-.center{text-align:center}.sub{color:var(--muted);font-size:13px}.card{background:linear-gradient(145deg,#111d30ee,#0b1322ee);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px;box-shadow:0 10px 30px #0003}
-h2{font-size:16px;margin:0 0 12px}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.status{font-size:12px;color:var(--good)}
-textarea,input{width:100%;background:#080f1d;border:1px solid #2a3d59;color:white;border-radius:12px;padding:13px;font:inherit;outline:none}textarea{min-height:82px;resize:vertical}
-button{border:0;border-radius:12px;padding:12px 14px;background:linear-gradient(100deg,#278ed6,#6556dc);color:white;font-weight:700;font-size:14px;cursor:pointer}
-button.secondary{background:#17263c;border:1px solid #304764}button.danger{background:#6d1e32;border:1px solid #a63b54}button:disabled{opacity:.4;cursor:not-allowed}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
-.notice{font-size:12px;line-height:1.5;color:#c1cee0;background:#111f33;border:1px solid #29415f;padding:11px;border-radius:12px}
-.item{padding:11px 0;border-top:1px solid #203149}.item:first-child{border-top:0}.small{font-size:12px;color:var(--muted)}.badge{font-size:11px;border-radius:20px;padding:5px 8px;background:#1c2b40;color:#b9d5f4}.pending{color:#ffd17b}.approved{color:var(--good)}.stopped{color:#ff9aaa}
-footer{text-align:center;color:#71829b;font-size:11px;margin-top:22px}
-</style>
-</head>
-<body>
-<main>
-  <div class="top"><div><div class="brand">AURIX</div><div class="tag">YOUR INTELLIGENCE. YOUR COMMAND.</div></div><div class="pill" id="modePill">● PERMISSION MODE</div></div>
-  <div class="core"><div class="orb">A</div></div>
-  <div class="center"><div style="font-size:19px;font-weight:750">Your personal command centre</div><div class="sub" id="stateText">Standing by. Nothing runs without your approval.</div></div>
-
-  <section class="card">
-    <div class="row"><h2>Command AURIX</h2><span class="badge">Text command</span></div>
-    <textarea id="command" placeholder="Example: Prepare an Instagram post for my business..."></textarea>
-    <div class="actions"><button id="requestBtn">Request action approval</button><button class="secondary" id="clearBtn">Clear</button></div>
-    <p class="small">This starter creates an approval request only. It does not access your accounts or execute commands.</p>
-  </section>
-
-  <section class="card">
-    <div class="row"><h2>Approval centre</h2><span class="badge" id="pendingCount">0 pending</span></div>
-    <div id="requests"><div class="small">No requests yet.</div></div>
-  </section>
-
-  <section class="card">
-    <div class="row"><h2>Master safety control</h2><span class="status" id="safetyStatus">ACTIVE</span></div>
-    <div class="notice">AURIX must ask before every action. Approval applies only to the specific request shown. No blanket permissions are granted.</div>
-    <div class="actions"><button class="danger" id="stopBtn">EMERGENCY STOP</button><button class="secondary" id="resumeBtn">Resume requests</button></div>
-    <div class="small" style="margin-top:9px">Emergency stop blocks new approvals in this prototype. It does not revoke permissions in other apps because no accounts are connected.</div>
-  </section>
-
-  <section class="card">
-    <div class="row"><h2>Activity history</h2><button class="secondary" id="clearLogBtn" style="padding:7px 10px;font-size:11px">Clear history</button></div>
-    <div id="logs"><div class="small">No activity recorded.</div></div>
-  </section>
-  <footer>AURIX mobile starter • Local demo • Account connections are not configured</footer>
-</main>
+:root{color-scheme:dark;--bg:#070b16;--panel:#101a2b;--panel2:#14243a;--line:#263954;--text:#edf4ff;--muted:#9aacc5;--cyan:#50c8ff;--violet:#8b72ff;--green:#5ce0a1;--red:#ff718c;--gold:#f5c66a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#17335b 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:920px;margin:auto;padding:18px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px 20px}.brand{font-size:25px;letter-spacing:.22em;font-weight:850}.tag{font-size:10px;letter-spacing:.18em;color:var(--muted)}.status{border:1px solid #256b68;color:#76e6c3;border-radius:30px;padding:7px 11px;font-size:11px}.hero{text-align:center;padding:18px 8px 25px}.orb{width:132px;height:132px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:48px;font-weight:900;color:#071326;background:radial-gradient(circle at 30% 25%,#d5f8ff,#58baff 38%,#6855e8 78%);box-shadow:0 0 0 1px #62caff,0 0 45px #338de477,0 0 100px #5c5ce944}.hero h1{font-size:24px;margin:0 0 4px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:linear-gradient(145deg,#142238,#0d1627);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px #0003}.card h2,.card h3{margin:0 0 8px}.card h2{font-size:18px}.card h3{font-size:15px}.tile{min-height:130px;display:flex;flex-direction:column;gap:8px}.tile .ico{font-size:25px}.tile p{margin:0;color:var(--muted);font-size:12px}.full{grid-column:1/-1}.section{display:none;gap:12px}.section.active{display:grid}.btn{border:0;border-radius:12px;padding:12px 15px;background:linear-gradient(100deg,#168fce,#6555df);color:white;font-weight:750}.btn.secondary{background:#1a2a42;border:1px solid #344d70}.btn.danger{background:#76283a;border:1px solid #b64a61}.btn.safe{background:#164d3d;border:1px solid #267e61}.btn.small{padding:8px 11px;font-size:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{width:100%;background:#080f1e;color:var(--text);border:1px solid #334965;border-radius:12px;padding:13px;outline:none}.field:focus{border-color:var(--cyan)}textarea.field{min-height:105px;resize:vertical}.nav{position:fixed;bottom:0;left:0;right:0;background:#09111feF;border-top:1px solid #253954;display:flex;justify-content:center;gap:4px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));z-index:5;backdrop-filter:blur(16px)}.nav button{flex:1;max-width:125px;background:transparent;color:var(--muted);border:0;border-radius:10px;padding:8px 2px;font-size:10px}.nav button.active{color:#fff;background:#1a3150}.nav b{display:block;font-size:18px}.pill{font-size:11px;border:1px solid #38536f;border-radius:30px;padding:4px 8px;color:#bcd0e8}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.item{padding:12px 0;border-bottom:1px solid #263954}.item:last-child{border:0}.item p{margin:3px 0;color:var(--muted);font-size:12px}.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#2b2417;border-radius:8px;color:#f7dfaa;font-size:12px}.dangerbox{border:1px solid #8c394f;background:#2a1420}.tiny{font-size:11px;color:var(--muted)}.empty{text-align:center;padding:20px;color:var(--muted)}@media(max-width:560px){.app{padding:12px 12px 100px}.grid{gap:9px}.card{padding:13px}.hero h1{font-size:21px}.tile{min-height:140px}.nav button{font-size:9px}}
+</style></head><body><main class="app">
+<header class="top"><div><div class="brand">AURIX</div><div class="tag">YOUR INTELLIGENCE. YOUR COMMAND.</div></div><span class="status">● LOCAL DEMO</span></header>
+<section class="hero"><div class="orb">A</div><h1>Personal Command Centre</h1><div class="muted">Think clearly. Prepare intelligently. Act only with your approval.</div></section>
+<section id="dashboard" class="section active">
+<div class="grid"><article class="card tile" onclick="show('vault')"><div class="ico">🛡️</div><h2>Security Vault</h2><p>Approval rules, privacy, emergency stop and access review.</p><span class="pill">Protected control centre</span></article><article class="card tile" onclick="show('brain')"><div class="ico">🧠</div><h2>Intelligence</h2><p>Research plans, notes, ideas and project assistance.</p><span class="pill">AI-ready workspace</span></article><article class="card tile" onclick="show('projects')"><div class="ico">🚀</div><h2>Projects</h2><p>Track tasks, goals, errors and next steps.</p></article><article class="card tile" onclick="show('connections')"><div class="ico">🔗</div><h2>Connections</h2><p>Plan approved integrations with external services.</p></article></div>
+<div class="card full"><div class="row between"><h2>Command AURIX</h2><span class="pill">Preparation only</span></div><textarea id="command" class="field" placeholder="Example: Research packaging suppliers for Sheetal Trading and prepare a comparison..."></textarea><div class="row" style="margin-top:10px"><button class="btn" onclick="prepareCommand()">Prepare request</button><button class="btn secondary" onclick="document.getElementById('command').value=''">Clear</button></div><p class="tiny">This prototype can save a local request for review. It does not connect to accounts, send messages, purchase items or execute device actions.</p></div>
+<div class="card full"><div class="row between"><h2>System status</h2><span class="pill green">No external accounts connected</span></div><div class="row between"><span class="muted">Emergency stop</span><b id="stopStatus" class="green">OFF</b></div><div class="row between"><span class="muted">Pending approvals</span><b id="pendingCount">0</b></div><div class="row between"><span class="muted">Saved projects</span><b id="projectCount">0</b></div></div>
+</section>
+<section id="vault" class="section"><div class="card full"><div class="row between"><h2>🛡️ AURIX Vault</h2><span class="pill gold">Security preview</span></div><div class="notice">Important: this browser-only prototype is NOT a secure vault. Do not enter or store a real password, PIN, recovery phrase, API key or account token here. Real enforcement requires a private authenticated backend.</div><div class="item"><b>Per-action approval</b><p>Designed so external actions require a fresh review and explicit approval.</p></div><div class="item"><b>Emergency stop</b><p>Stops new actions in this local demo. It cannot revoke external sessions or stop a remote backend.</p><button id="stopBtn" class="btn danger" onclick="toggleStop()">Activate emergency stop</button></div><div class="item"><b>Privacy controls</b><p>Clear this browser's locally saved demo requests and activity.</p><button class="btn secondary" onclick="clearLocal()">Clear local demo data</button></div><div class="item"><b>Security checklist</b><p>Use official OAuth, least-privilege scopes, server-side authorization, encrypted secrets, audit logs, rate limits and tested recovery.</p></div></div></section>
+<section id="brain" class="section"><div class="card full"><h2>🧠 Intelligence Workspace</h2><p class="muted">AURIX can organize research questions and project knowledge here. Live AI and web research are not connected in this starter.</p><textarea id="research" class="field" placeholder="Write a question or research topic..."></textarea><div class="row" style="margin-top:10px"><button class="btn" onclick="saveNote()">Save research note</button></div><div id="notes"></div></div><div class="card full"><h3>Research workflow</h3><p class="muted">Define the question → gather trustworthy sources → compare evidence → note uncertainty → produce a cited report → save your decision.</p></div></section>
+<section id="projects" class="section"><div class="card full"><h2>🚀 Project Desk</h2><input id="projectName" class="field" placeholder="Project name"><textarea id="projectDetail" class="field" style="margin-top:9px" placeholder="Goal, deadline, next action..."></textarea><button class="btn" style="margin-top:9px" onclick="addProject()">Add project</button><div id="projectsList"></div></div></section>
+<section id="connections" class="section"><div class="card full"><h2>🔗 Connected platforms</h2><div class="notice">No platform is connected. AURIX must use each provider's official sign-in and permission flow. Never paste passwords or session cookies into AURIX.</div><div class="item"><b>Google — Gmail, Drive, Calendar, Docs, Sheets</b><p>Planned: official Google OAuth with limited scopes and individual approval.</p><span class="pill">Not connected</span></div><div class="item"><b>Social platforms</b><p>Planned: only official APIs and features permitted by each platform.</p><span class="pill">Not connected</span></div><div class="item"><b>Android and computer</b><p>Planned: supported Android intents, notifications and a separate desktop dashboard. No unrestricted device control.</p><span class="pill">Not connected</span></div></div></section>
+<section id="activity" class="section"><div class="card full"><h2>📜 Activity & approvals</h2><p class="muted">Requests recorded on this browser only. Approval here does not execute an external action.</p><div id="activityList" class="empty">No activity yet.</div></div></section>
+<section id="settings" class="section"><div class="card full"><h2>⚙️ Settings</h2><div class="item"><b>Data location</b><p>Demo data is stored in this browser's local storage. It may be lost when site data is cleared and is not synced to other devices.</p></div><div class="item"><b>Version</b><p>AURIX Ultimate Starter 2.0</p></div><div class="item"><b>Support and limitations</b><p>This is a front-end starter, not a complete AI agent or compiled APK. Backend, AI provider, Google integrations and platform automations require separate secure setup.</p></div></div></section>
+</main><nav class="nav"><button class="active" data-page="dashboard" onclick="show('dashboard',this)"><b>⌂</b>Home</button><button data-page="vault" onclick="show('vault',this)"><b>⛨</b>Vault</button><button data-page="brain" onclick="show('brain',this)"><b>✧</b>Brain</button><button data-page="projects" onclick="show('projects',this)"><b>▣</b>Projects</button><button data-page="activity" onclick="show('activity',this)"><b>≋</b>Activity</button><button data-page="settings" onclick="show('settings',this)"><b>⚙</b>More</button></nav>
 <script>
-const $=id=>document.getElementById(id);
-let requests=JSON.parse(localStorage.getItem('aurix_requests')||'[]');
-let logs=JSON.parse(localStorage.getItem('aurix_logs')||'[]');
-let stopped=localStorage.getItem('aurix_stopped')==='true';
-function save(){localStorage.setItem('aurix_requests',JSON.stringify(requests));localStorage.setItem('aurix_logs',JSON.stringify(logs));localStorage.setItem('aurix_stopped',String(stopped));}
-function log(msg){logs.unshift({msg,time:new Date().toLocaleString()});logs=logs.slice(0,30);save();render();}
-function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function render(){
- $('stateText').textContent=stopped?'Emergency stop is active. Requests are blocked.':'Standing by. Nothing runs without your approval.';
- $('safetyStatus').textContent=stopped?'STOPPED':'ACTIVE';$('safetyStatus').className=stopped?'stopped':'status';
- $('modePill').textContent=stopped?'■ STOPPED':'● PERMISSION MODE';
- $('requestBtn').disabled=stopped;
- const pending=requests.filter(x=>x.status==='Pending');$('pendingCount').textContent=pending.length+' pending';
- $('requests').innerHTML=requests.length?requests.map(x=>`<div class="item"><div>${esc(x.text)}</div><div class="row" style="margin-top:8px"><span class="badge ${x.status==='Pending'?'pending':x.status==='Approved'?'approved':''}">${x.status}</span><span class="small">${x.time}</span></div>${x.status==='Pending'?`<div class="actions"><button data-approve="${x.id}">Approve this request</button><button class="secondary" data-deny="${x.id}">Deny</button></div>`:''}</div>`).join(''):'<div class="small">No requests yet.</div>';
- $('logs').innerHTML=logs.length?logs.map(x=>`<div class="item"><div>${esc(x.msg)}</div><div class="small">${x.time}</div></div>`).join(''):'<div class="small">No activity recorded.</div>';
- document.querySelectorAll('[data-approve]').forEach(b=>b.onclick=()=>{let x=requests.find(r=>r.id===b.dataset.approve);if(x&&x.status==='Pending'&&!stopped){x.status='Approved (demo only)';log('Approved request (not executed): '+x.text);}}); 
- document.querySelectorAll('[data-deny]').forEach(b=>b.onclick=()=>{let x=requests.find(r=>r.id===b.dataset.deny);if(x&&x.status==='Pending'){x.status='Denied';log('Denied request: '+x.text);}});
-}
-$('requestBtn').onclick=()=>{let t=$('command').value.trim();if(!t||stopped)return;requests.unshift({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),text:t,status:'Pending',time:new Date().toLocaleString()});$('command').value='';log('Approval requested: '+t);};
-$('clearBtn').onclick=()=>$('command').value='';
-$('stopBtn').onclick=()=>{stopped=true;log('Emergency stop activated.');};
-$('resumeBtn').onclick=()=>{stopped=false;log('Request mode resumed. No account permissions were changed.');};
-$('clearLogBtn').onclick=()=>{logs=[];save();render();};
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+'use strict';
+const KEY='aurix_ultimate_v2';let state={requests:[],notes:[],projects:[],stopped:false};
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const x=JSON.parse(raw);if(x&&typeof x==='object')state={...state,...x}}}catch(e){console.warn('Local demo data could not be read',e)}render()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){alert('Could not save locally. Your browser storage may be full or disabled.')}}
+function show(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function prepareCommand(){const el=document.getElementById('command'),value=el.value.trim();if(!value){alert('Write a command first.');return}if(state.stopped){alert('Emergency stop is active. New requests are paused.');return}state.requests.unshift({id:Date.now(),text:value,status:'Needs review',time:new Date().toLocaleString()});persist();el.value='';show('activity');}
+function toggleStop(){state.stopped=!state.stopped;persist();render()}
+function saveNote(){const el=document.getElementById('research'),v=el.value.trim();if(!v)return;state.notes.unshift({text:v,time:new Date().toLocaleString()});persist();el.value='';render()}
+function addProject(){const n=document.getElementById('projectName').value.trim(),d=document.getElementById('projectDetail').value.trim();if(!n){alert('Enter a project name.');return}state.projects.unshift({name:n,detail:d,time:new Date().toLocaleString()});persist();document.getElementById('projectName').value='';document.getElementById('projectDetail').value='';render()}
+function clearLocal(){if(!confirm('Delete all AURIX demo requests, notes and projects saved in this browser?'))return;state={requests:[],notes:[],projects:[],stopped:false};persist();render()}
+function render(){const stop=document.getElementById('stopStatus');if(stop){stop.textContent=state.stopped?'ON — REQUESTS PAUSED':'OFF';stop.className=state.stopped?'red':'green';document.getElementById('stopBtn').textContent=state.stopped?'Deactivate emergency stop':'Activate emergency stop';document.getElementById('pendingCount').textContent=state.requests.length;document.getElementById('projectCount').textContent=state.projects.length}
+const a=document.getElementById('activityList');if(a)a.innerHTML=state.requests.length?state.requests.map(r=>`<div class="item"><b>${esc(r.text)}</b><p>${esc(r.time)} · ${esc(r.status)}</p><span class="pill">Local demo only — not executed</span></div>`).join(''):'<div class="empty">No activity yet.</div>';
+const n=document.getElementById('notes');if(n)n.innerHTML=state.notes.map(x=>`<div class="item"><b>Research note</b><p>${esc(x.text)}</p><span class="tiny">${esc(x.time)}</span></div>`).join('');
+const p=document.getElementById('projectsList');if(p)p.innerHTML=state.projects.map(x=>`<div class="item"><b>${esc(x.name)}</b><p>${esc(x.detail)}</p><span class="tiny">${esc(x.time)}</span></div>`).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline worker registration failed',e)))}
+load();
+</script></body></html>

@@ -1,21 +1,16 @@
 {
-  "name": "AURIX \u2014 Your Intelligence. Your Command.",
+  "id": "./",
+  "name": "AURIX — Your Intelligence. Your Command.",
   "short_name": "AURIX",
-  "description": "Permission-first personal AI command centre",
+  "description": "Personal AI command-centre starter",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#080d19",
-  "theme_color": "#080d19",
+  "orientation": "portrait",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "icons": [
-    {
-      "src": "icons/aurix-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icons/aurix-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    {"src":"icons/aurix-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/aurix-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
   ]
 }
