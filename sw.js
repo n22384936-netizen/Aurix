@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='aurix-shell-v2';
+const CACHE='aurix-shell-v4';
 const FILES=['./','./index.html','./manifest.webmanifest','./icons/aurix-192.png','./icons/aurix-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

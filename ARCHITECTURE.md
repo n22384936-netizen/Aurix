@@ -1,20 +1,50 @@
-# AURIX target architecture
+# AURIX architecture — current beta and target
 
-## Two separated areas
-1. **Vault / Policy Plane:** identity, device registration, sessions, authorization policies, approval challenges, audit events, emergency pause and credential revocation.
-2. **Intelligence / Work Plane:** model gateway, research retrieval, project workspace, task planner, connectors and reminder scheduler.
+## Current beta
 
-The Work Plane must never grant itself permissions. It submits a proposed action to the Policy Plane. The Policy Plane checks identity, scope, risk, expiry and approval. High-impact actions require fresh step-up authentication and a clear confirmation of the exact target and content.
+```text
+Redmi A5 / Chrome / GitHub Pages PWA
+        |
+        | HTTPS + exact Origin allowlist
+        v
+Cloudflare Worker (existing Service Worker script format)
+        |-- /health and /status
+        |-- /auth/session: bootstrap token -> 8-hour signed session
+        |-- /v1/chat: validate session + bounded input
+        |
+        v
+Google Gemini Developer API (server-side API key)
+```
 
-## Production action lifecycle
-`User request → plan → risk classification → preview → server-side authorization → explicit approval → provider API → result verification → audit event`
+The browser never receives the Gemini API key. The user enters the AURIX bootstrap token into the connection panel. The Worker validates it against the Cloudflare Secret and returns a signed, expiring session token. The frontend keeps that session in memory only; a page reload requires sign-in again.
 
-Reject by default if identity, permission, approval, provider scope or execution result cannot be verified.
+The current implementation is single-owner beta authentication. It does not yet have a user database, durable session revocation, multi-user identity, persistent server-side conversation history, a distributed rate limiter, or a durable audit log.
 
-## Secrets and privacy
-- Never commit secrets to Git or ship them in browser JavaScript.
-- Use provider OAuth, least-privilege scopes and refresh-token storage encrypted server-side.
-- Do not collect provider passwords or session cookies.
-- Provide disconnect/revoke, data export and deletion flows.
-- Separate personal memory from provider content; support source attribution and user deletion.
-- Do not claim universal access or knowledge completeness.
+## Target architecture
+
+```text
+PWA / native Android companion
+        |
+        v
+Identity provider (OAuth / passkeys) + per-device sessions
+        |
+        v
+Cloudflare API gateway / Workers
+        |-- policy and permission engine
+        |-- Gemini orchestration (Gemini only)
+        |-- approved connector adapters
+        |-- action proposal / approval / execution pipeline
+        |-- audit events and observability
+        |
+        +--> D1 / durable database / encrypted token storage
+        +--> Google Calendar / Gmail / Drive via official OAuth APIs
+        +--> Sheetal Trading business database and document storage
+        +--> Android companion APIs with explicit user permissions
+```
+
+## Trust boundaries
+- Gemini output is untrusted and cannot directly execute actions.
+- Every external action must pass server-side authorization and approval rules.
+- Business calculations are deterministic code, not model arithmetic.
+- Browser localStorage is for non-sensitive UI preferences/demo state only.
+- The Android companion cannot bypass Android permission prompts or background execution rules.
